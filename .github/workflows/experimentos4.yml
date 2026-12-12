@@ -1,0 +1,54 @@
+name: Experimentos Etapa 4 (Caimanera y NSP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      semillas:
+        description: "Semillas por instancia"
+        default: "10"
+      tmax:
+        description: "Segundos maximos por corrida"
+        default: "90"
+
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Correr fragmento ${{ matrix.shard }} de 20
+        run: >
+          python experimentos4.py
+          --shard ${{ matrix.shard }} --nshards 20
+          --semillas ${{ github.event.inputs.semillas || 10 }}
+          --tmax ${{ github.event.inputs.tmax || 90 }}
+          --salida res4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: res4-fragmento-${{ matrix.shard }}
+          path: res4/
+
+  unir:
+    needs: correr
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: res4-fragmento-*
+          path: descargas
+      - name: Unir y calcular gaps
+        run: python unir4.py --entrada descargas --salida resultados4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados4
+          path: resultados4/
