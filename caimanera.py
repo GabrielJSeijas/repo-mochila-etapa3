@@ -26,7 +26,7 @@ import math
 import random
 import time
 
-from mochila import a_vector_bool
+from mochila_e4 import a_vector_bool
 
 
 class _Equipo(list):

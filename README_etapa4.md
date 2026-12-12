@@ -4,7 +4,8 @@ Archivos nuevos para el repositorio de la Etapa 3 (no tocan nada de lo anterior)
 
 | archivo | que es |
 |---|---|
-| `caimanera.py` | nuestra metaheuristica (la version que ya tenemos) |
+| `mochila_e4.py` | lectura de instancias y utilidades (version sin numpy obligatorio); no pisa el `mochila.py` del repo |
+| `caimanera.py` | nuestra metaheuristica (la version que ya tenemos, importando de `mochila_e4`) |
 | `nsp_mochila.py` | Neural Shell Projection del otro equipo, adaptada a la mochila 0/1 |
 | `experimentos4.py` | corre las dos sobre las 40 instancias (B, H, G), 10 semillas |
 | `unir4.py` | une los fragmentos y calcula gaps contra la misma referencia de siempre |
@@ -12,7 +13,7 @@ Archivos nuevos para el repositorio de la Etapa 3 (no tocan nada de lo anterior)
 | `datos_e3/resumen3.csv` | resultados de las entregas 2 y 3, para compararlos con los nuevos |
 | `.github/workflows/experimentos4.yml` | workflow de Actions (20 fragmentos en paralelo + union) |
 
-`mochila.py` y la carpeta `inst/` son los que ya estan en el repo.
+La carpeta `inst/` es la que ya esta en el repo; el `mochila.py` viejo no se toca.
 
 ## Correr en GitHub Actions
 

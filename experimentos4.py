@@ -22,7 +22,7 @@ import os
 import sys
 import time
 
-import mochila as m
+import mochila_e4 as m
 from caimanera import Mochila as MochilaCaimanera, caimanera
 from nsp_mochila import nsp
 
